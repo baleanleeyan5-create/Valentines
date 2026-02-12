@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sa'yo, Aking Mahal! ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Handlee&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Handlee', cursive; /* More romantic font */
+            background: linear-gradient(to right top, #ff9a9e, #fad0c4); /* Soft pink gradient */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* Use min-height for responsiveness */
+            margin: 0;
+            text-align: center;
+            overflow: hidden; /* Hide overflowing confetti */
+            color: #4a4a4a;
+        }
+
+        #container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            max-width: 90%; /* Responsive width */
+            margin: 20px;
+        }
+
+        .hidden { display: none; }
+
+        h1 {
+            font-family: 'Pacifico', cursive; /* Elegant script font */
+            color: #e91e63;
+            font-size: 3em; /* Larger heading */
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        img {
+            width: 300px; /* Adjust size as needed */
+            height: auto;
+            border-radius: 20px;
+            margin: 25px 0;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 1.5s ease-out; /* Simple fade-in animation for image */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.3em;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #e91e63;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+        }
+
+        #noBtn {
+            background-color: #888;
+            position: relative; /* For the 'No' button trick */
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffc0cb; /* Pink */
+            transform-origin: 100% 100%;
+            animation: fall 3s forwards;
+            opacity: 0;
+            border-radius: 50%; /* Make them round */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        @keyframes fall {
+            0% { transform: translate(var(--x), var(--y)) rotateZ(0deg) scale(0); opacity: 1; }
+            100% { transform: translate(var(--x-end), var(--y-end)) rotateZ(720deg) scale(1); opacity: 0; }
+        }
+
+        /* Heart Animation */
+        .heart {
+            position: absolute;
+            left: var(--left);
+            top: var(--top);
+            width: var(--size);
+            height: var(--size);
+            background-color: #ff4d6d;
+            transform: rotate(-45deg);
+            animation: floatHeart var(--duration) infinite ease-in-out;
+            opacity: 0;
+            z-index: 0; /* Behind the main content */
+        }
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+        .heart::after {
+            left: 50%;
+            top: 0;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(-45deg) scale(0); opacity: 0; }
+            50% { opacity: 0.8; transform: translateY(-50px) rotate(-45deg) scale(1); }
+            100% { transform: translateY(-100px) rotate(-45deg) scale(0); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const createHeart = () => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.setProperty('--left', `${Math.random() * 100}vw`);
+                heart.style.setProperty('--top', `${Math.random() * 100}vh`);
+                heart.style.setProperty('--size', `${Math.random() * 20 + 10}px`);
+                heart.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, parseFloat(heart.style.getPropertyValue('--duration')) * 1000);
+            };
+            setInterval(createHeart, 300); // Create a heart every 300ms
+        });
+    </script>
+
+    <div id="container">
+        <div id="step1">
+            <h1>May Liham Ako Para Sa'yo...</h1>
+            <p>Ito ay isang espesyal na mensahe mula sa puso ko. Handa ka na ba?</p>
+            <button onclick="showValentine()">Buksan Ang Liham Ko! ❤️</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <h1>Happy Valentine's Day, ASAWA KO! 🌹</h1>
+            
+            <img src="blob:https://www.facebook.com/905b6b30-119d-46e6-b502-4ba31393a42d" alt="Our Beautiful Moment"> 
+            
+            <p>Simula nang makilala kita, nagkaroon ng kulay ang mundo ko.</p>
+            <p>Ikaw ang pangarap ko, ang kasama ko sa bawat saya at hamon.</p>
+            <p>Kaya, aking sinta...</p>
+            
+            <p>Will you officially be my Valentine (and more)?</p>
+            
+            <div class="btn-group">
+                <button onclick="sayYes()">Oo, Yes, Syempre! 😍</button>
+                <button id="noBtn" onmouseover="moveNo()">Hindi</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        function showValentine() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            
+            let music = document.getElementById('bgMusic');
+            music.play(); // Play music on first interaction
+        }
+
+        function sayYes() {
+            alert("YAAAY! I knew it! Mahal na mahal kita! Thank you for making my life complete! ❤️");
+            createConfetti(); // Trigger confetti
+            // You can add more animations or redirects here
+        }
+
+        // The "No" button trick!
+        function moveNo() {
+            let noBtn = document.getElementById('noBtn');
+            // Move within a smaller range for better user experience
+            let x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            let y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            
+            // Adjust position relative to the container for better control
+            let containerRect = document.getElementById('container').getBoundingClientRect();
+            let newX = containerRect.left + (Math.random() * (containerRect.width - noBtn.offsetWidth));
+            let newY = containerRect.top + (Math.random() * (containerRect.height - noBtn.offsetHeight));
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            noBtn.style.transition = 'all 0.1s ease-out'; // Smooth movement
+        }
+
+        // Confetti function
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) { // Generate 100 confetti pieces
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                document.body.appendChild(confetti);
+
+                const startX = Math.random() * window.innerWidth;
+                const startY = Math.random() * window.innerHeight - 200; // Start higher up
+                const endX = startX + (Math.random() - 0.5) * 400; // Spread horizontally
+                const endY = window.innerHeight + Math.random() * 200; // Fall past the bottom
+
+                confetti.style.setProperty('--x', `${startX}px`);
+                confetti.style.setProperty('--y', `${startY}px`);
+                confetti.style.setProperty('--x-end', `${endX}px`);
+                confetti.style.setProperty('--y-end', `${endY}px`);
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`; // Random colors
+                confetti.style.animationDuration = `${Math.random() * 2 + 1}s`; // Random duration
+                confetti.style.animationDelay = `${Math.random() * 0.5}s`; // Stagger delay
+
+                confetti.style.left = `${startX}px`; // Set initial position
+                confetti.style.top = `${startY}px`;
+
+                // Remove after animation
+                confetti.addEventListener('animationend', () => {
+                    confetti.remove();
+                });
+            }
+        }
+
+    </script>
+
+</body>
+</html>
